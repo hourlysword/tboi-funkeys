@@ -96,7 +96,6 @@ hourlysword.dev@gmail.com: bugs, suggestions, rights-holder requests. feel free 
 - Libraries built into the program: [SDL2](https://libsdl.org), [PlutoVG](https://github.com/sammycage/plutovg),
   [dr_mp3](https://github.com/mackron/dr_libs), [stb_image](https://github.com/nothings/stb),
   [zlib](https://zlib.net) and the maths functions of [musl](https://musl.libc.org).
-- Developed with the help of AI: see [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).
 
 ## License
 
