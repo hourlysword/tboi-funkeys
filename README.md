@@ -85,6 +85,15 @@ bash scripts/build.sh funkey
 bash scripts/funkey/make-opk.sh             # out/isaac_funkey-s.opk
 bash scripts/funkey/make-release.sh v1.0.0  # out/tboi-funkeys-v1.0.0.zip
 ```
+## How it's made
+
+- **Software renderer:** the FunKey S has no GPU, so every picture is drawn on the CPU, at the screen's resolution (240x180, or stretched to 240x240) rather than the game's original resolution.
+- **The same game as on a PC:** this build is checked tick by tick against the PC build, every enemy's position, speed and health: 63,207 states over a 7-minute run, all identical. The console's own maths library gave slightly different results, so i've written a new one for this app specifically.
+- **Full speed:** Thumb-2 code, profile-guided optimisation and drawing at the screen's size bring a tick's logic and picture to about 15 ms at the usual 1008 MHz, half of the 33 ms the game allows.
+- **Quicker rooms:** whenever you enter a room it draws its floor and walls from 50 to 110 vector shapes; those pieces are kept on the SD card (up to 16 MB), so rooms load quicker the more you play.
+- **64 MB of memory:** the game's caches' budgets and unused animation data is dropped until it's needed again, so memory levels off at about 45 MB however long you play.
+
+The full write-ups are in [docs/](docs/).
 
 ## Contact
 
